@@ -3,7 +3,7 @@
 #include <iostream>
 #include <memory>
 
-class UniqList {
+class LinkedList {
 private:
     struct Node
     {
@@ -16,17 +16,17 @@ private:
     Node* tail_;
 
 public:
-    UniqList() = default;
-    ~UniqList() = default;
+    LinkedList() = default;
+    ~LinkedList() = default;
 
-    UniqList(const UniqList&) = delete;
-    UniqList& operator=(const UniqList&) = delete;
+    LinkedList(const LinkedList&) = delete;
+    LinkedList& operator=(const LinkedList&) = delete;
 
     void push_back(int value);
     void print(std::ostream& os) const;
 };
 
-void UniqList::push_back(int value)
+void LinkedList::push_back(int value)
 {
     auto new_node = std::make_unique<Node>(value);
     Node* new_tail = new_node.get();
@@ -41,7 +41,7 @@ void UniqList::push_back(int value)
     tail_ = new_tail;
 }
 
-void UniqList::print(std::ostream& os)const
+void LinkedList::print(std::ostream& os)const
 {
     Node* temp = head_.get();
     while (temp != nullptr)
@@ -51,14 +51,4 @@ void UniqList::print(std::ostream& os)const
     }
 
     os << "nullptr \n";   
-}
-
-int main() 
-{
-    UniqList list;
-    list.push_back(10);
-    list.push_back(20);
-    list.push_back(30);
-
-    list.print(std::cout);
 }
